@@ -1,0 +1,138 @@
+@tailwind base;
+@tailwind components;
+@tailwind utilities;
+
+@layer base {
+  :root {
+    --background: 0 0% 100%;
+    --foreground: 224 12% 12%;
+
+    --card: 0 0% 100%;
+    --card-foreground: 224 12% 12%;
+
+    --popover: 0 0% 100%;
+    --popover-foreground: 224 12% 12%;
+
+    --primary: 243 75% 59%;
+    --primary-foreground: 0 0% 100%;
+
+    --secondary: 220 14% 96%;
+    --secondary-foreground: 224 12% 20%;
+
+    --muted: 220 14% 96%;
+    --muted-foreground: 220 9% 46%;
+
+    --accent: 243 100% 97%;
+    --accent-foreground: 243 75% 45%;
+
+    --destructive: 0 72% 51%;
+    --destructive-foreground: 0 0% 100%;
+
+    --success: 152 60% 36%;
+    --success-foreground: 0 0% 100%;
+
+    --warning: 38 92% 50%;
+    --warning-foreground: 30 40% 15%;
+
+    --border: 220 13% 91%;
+    --input: 220 13% 91%;
+    --ring: 243 75% 59%;
+
+    --chart-1: 243 75% 59%;
+    --chart-2: 173 58% 39%;
+    --chart-3: 38 92% 50%;
+    --chart-4: 340 75% 55%;
+    --chart-5: 197 71% 52%;
+
+    --radius: 0.6rem;
+  }
+
+  .dark {
+    --background: 224 20% 8%;
+    --foreground: 220 14% 94%;
+
+    --card: 224 18% 11%;
+    --card-foreground: 220 14% 94%;
+
+    --popover: 224 18% 11%;
+    --popover-foreground: 220 14% 94%;
+
+    --primary: 243 80% 68%;
+    --primary-foreground: 224 20% 8%;
+
+    --secondary: 223 15% 18%;
+    --secondary-foreground: 220 14% 94%;
+
+    --muted: 223 15% 18%;
+    --muted-foreground: 220 9% 62%;
+
+    --accent: 243 40% 22%;
+    --accent-foreground: 243 90% 85%;
+
+    --destructive: 0 63% 55%;
+    --destructive-foreground: 0 0% 100%;
+
+    --success: 152 50% 46%;
+    --success-foreground: 224 20% 8%;
+
+    --warning: 38 90% 58%;
+    --warning-foreground: 30 40% 12%;
+
+    --border: 223 15% 20%;
+    --input: 223 15% 22%;
+    --ring: 243 80% 68%;
+
+    --chart-1: 243 80% 68%;
+    --chart-2: 173 58% 50%;
+    --chart-3: 38 92% 58%;
+    --chart-4: 340 75% 65%;
+    --chart-5: 197 71% 60%;
+  }
+
+  * {
+    @apply border-border;
+  }
+
+  body {
+    @apply bg-background text-foreground antialiased;
+    font-feature-settings: 'rlig' 1, 'calt' 1;
+  }
+
+  /* Slimmer scrollbars keep the kanban board and long lists tidy. */
+  ::-webkit-scrollbar {
+    width: 10px;
+    height: 10px;
+  }
+  ::-webkit-scrollbar-track {
+    @apply bg-transparent;
+  }
+  ::-webkit-scrollbar-thumb {
+    @apply rounded-full bg-border;
+  }
+  ::-webkit-scrollbar-thumb:hover {
+    @apply bg-muted-foreground/40;
+  }
+}
+
+@layer components {
+  .skeleton {
+    @apply relative overflow-hidden rounded-md bg-muted;
+  }
+  .skeleton::after {
+    @apply absolute inset-0 -translate-x-full bg-gradient-to-r from-transparent via-background/60 to-transparent;
+    content: '';
+    animation: shimmer 1.6s infinite;
+  }
+
+  @keyframes shimmer {
+    100% {
+      transform: translateX(100%);
+    }
+  }
+}
+
+@layer utilities {
+  .text-balance {
+    text-wrap: balance;
+  }
+}
